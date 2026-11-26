@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кітапхана оқырмандарының сауалнамасы</title>
+<style>
+:root{--ink:#20352f;--green:#28634f;--mint:#eaf4ee;--gold:#d6a84f;--paper:#fffdf8}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(135deg,#edf5ef,#f8f3e8);line-height:1.55}
+header{background:linear-gradient(120deg,#1e503f,#36765d);color:white;padding:42px 20px 54px;text-align:center}
+header .mark{font-size:38px} header h1{margin:10px auto 8px;font-size:clamp(25px,4vw,39px);max-width:850px}
+header p{margin:0 auto;max-width:700px;color:#e5f1e9}
+main{max-width:850px;margin:-28px auto 50px;padding:0 16px}
+.panel{background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,38px);box-shadow:0 14px 40px #244d3a18}
+.intro{border-left:4px solid var(--gold);padding:10px 15px;background:#fbf5e8;border-radius:0 10px 10px 0;margin-bottom:25px}
+.question{padding:19px 0;border-bottom:1px solid #e8ece7}.question:last-of-type{border:0}
+.question h2{font-size:18px;margin:0 0 12px}.hint{font-size:13px;color:#718078;margin:-5px 0 10px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+label.choice{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #dce6de;border-radius:10px;cursor:pointer;background:white}
+label.choice:hover{border-color:var(--green);background:#f5faf6}
+input[type=radio],input[type=checkbox]{accent-color:var(--green);margin-top:4px}
+textarea,input[type=text]{width:100%;padding:12px;border:1px solid #ccd9cf;border-radius:10px;font:inherit;background:white}
+textarea{min-height:88px;resize:vertical}
+button{border:0;border-radius:12px;background:var(--green);color:white;padding:14px 24px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:22px}
+button:hover{background:#1d4d3c}.small{font-size:13px;color:#718078;text-align:center;margin-top:14px}
+#thanks{display:none;text-align:center;padding:22px;background:var(--mint);border-radius:12px;margin-top:18px}
+footer{text-align:center;padding:0 15px 28px;color:#66776d;font-size:13px}
+@media(max-width:520px){header{padding-top:30px}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">📚</div>
+  <h1>Кітапхана – рухани қазына</h1>
+  <p>Оқырмандар пікірі біз үшін маңызды! Сауалнамаға қатысып, кітапханамызды бірге жақсартайық.</p>
+</header>
+<main>
+<section class="panel">
+  <div class="intro"><strong>Әлеуметтік сауалнама</strong><br>«Кітапхана туралы қандай өзгерістерді көргіңіз келеді?»<br><span class="hint">Сауалнама анонимді. Сұрақтарға жауап беру шамамен 3–5 минут алады.</span></div>
+  <form id="survey">
+    <div class="question"><h2>1. Кітапханаға қаншалықты жиі келесіз?</h2><div class="options">
+      <label class="choice"><input required type="radio" name="frequency" value="Күн сайын">Күн сайын</label>
+      <label class="choice"><input type="radio" name="frequency" value="Аптасына бірнеше рет">Аптасына бірнеше рет</label>
+      <label class="choice"><input type="radio" name="frequency" value="Айына бірнеше рет">Айына бірнеше рет</label>
+      <label class="choice"><input type="radio" name="frequency" value="Сирек">Сирек</label>
+    </div></div>
+    <div class="question"><h2>2. Кітапханадағы қандай өзгерістерді көргіңіз келеді?</h2><p class="hint">Бірнеше жауап таңдауға болады.</p><div class="options">
+      <label class="choice"><input type="checkbox" name="changes" value="Жаңа кітаптар санын көбейту">Жаңа кітаптар санын көбейту</label>
+      <label class="choice"><input type="checkbox" name="changes" value="Заманауи оқу залы">Заманауи оқу залы</label>
+      <label class="choice"><input type="checkbox" name="changes" value="Ыңғайлы жиһаз">Ыңғайлы жиһаз</label>
+      <label class="choice"><input type="checkbox" name="changes" value="Компьютерлер санын арттыру">Компьютерлер санын арттыру</label>
+      <label class="choice"><input type="checkbox" name="changes" value="Электронды кітаптар">Электронды кітаптар</label>
+      <label class="choice"><input type="checkbox" name="changes" value="Басқа">Басқа</label>
+    </div></div>
+    <div class="question"><h2>3. Қандай кітаптарды оқығанды ұнатасыз?</h2><div class="options">
+      <label class="choice"><input type="checkbox" name="books" value="Көркем әдебиет">Көркем әдебиет</label>
+      <label class="choice"><input type="checkbox" name="books" value="Ертегілер мен балалар әдебиеті">Ертегілер мен балалар әдебиеті</label>
+      <label class="choice"><input type="checkbox" name="books" value="Тарихи кітаптар">Тарихи кітаптар</label>
+      <label class="choice"><input type="checkbox" name="books" value="Ғылыми-танымдық кітаптар">Ғылыми-танымдық кітаптар</label>
+      <label class="choice"><input type="checkbox" name="books" value="Энциклопедиялар">Энциклопедиялар</label>
+      <label class="choice"><input type="checkbox" name="books" value="Өзін-өзі дамыту">Өзін-өзі дамыту</label>
+    </div></div>
+    <div class="question"><h2>4. Кітапханадағы оқу залы сізге ыңғайлы ма?</h2><div class="options">
+      <label class="choice"><input required type="radio" name="readingroom" value="Иә">Иә</label>
+      <label class="choice"><input type="radio" name="readingroom" value="Жоқ">Жоқ</label>
+      <label class="choice"><input type="radio" name="readingroom" value="Ішінара">Ішінара</label>
+    </div></div>
+    <div class="question"><h2>5. Қандай іс-шаралар өткізілгенін қалайсыз?</h2><div class="options">
+      <label class="choice"><input type="checkbox" name="events" value="Кітап оқу сайыстары">Кітап оқу сайыстары</label>
+      <label class="choice"><input type="checkbox" name="events" value="Кітап көрмелері">Кітап көрмелері</label>
+      <label class="choice"><input type="checkbox" name="events" value="Жазушылармен кездесу">Жазушылармен кездесу</label>
+      <label class="choice"><input type="checkbox" name="events" value="Әдеби кештер">Әдеби кештер</label>
+      <label class="choice"><input type="checkbox" name="events" value="Викториналар мен ойындар">Викториналар мен ойындар</label>
+      <label class="choice"><input type="checkbox" name="events" value="Дауыстап кітап оқу">Дауыстап кітап оқу</label>
+    </div></div>
+    <div class="question"><h2>6. Кітапхана қызметкерлерінің қарым-қатынасына көңіліңіз тола ма?</h2><div class="options">
+      <label class="choice"><input required type="radio" name="service" value="Иә, өте жақсы">Иә, өте жақсы</label>
+      <label class="choice"><input type="radio" name="service" value="Жақсы">Жақсы</label>
+      <label class="choice"><input type="radio" name="service" value="Орташа">Орташа</label>
+      <label class="choice"><input type="radio" name="service" value="Өзгерістер қажет">Өзгерістер қажет</label>
+    </div></div>
+    <div class="question"><h2>7. Кітапханада қандай жаңа қызмет немесе мүмкіндік болғанын қалар едіңіз?</h2><p class="hint">Бірнеше жауап таңдауға болады.</p><div class="options">
+      <label class="choice"><input type="checkbox" name="features" value="Оқырмандар клубы">Оқырмандар клубын ұйымдастыру</label>
+      <label class="choice"><input type="checkbox" name="features" value="Аптаның үздік кітабы">«Аптаның үздік кітабы» айдарын енгізу</label>
+      <label class="choice"><input type="checkbox" name="features" value="Кітап алмасу бұрышы">Оқырмандар арасында кітап алмасу бұрышын ашу</label>
+      <label class="choice"><input type="checkbox" name="features" value="Шығармашылық кездесулер">Жас оқырмандарға арналған шығармашылық кездесулер өткізу</label>
+      <label class="choice"><input type="checkbox" name="features" value="Кітап оқу марафоны">Кітап оқу марафонын ұйымдастыру</label>
+      <label class="choice"><input type="checkbox" name="features" value="Кітапты үйге алу мерзімін ұзарту">Кітапты үйге алып кету мерзімін ұзарту</label>
+      <label class="choice"><input type="checkbox" name="features" value="Басқа ұсыныс">Басқа ұсыныс</label>
+    </div></div>
+    <div class="question"><h2>8. Кітапханада сізге ең ұнайтын нәрсе қандай?</h2><textarea name="favorite" placeholder="Жауабыңызды жазыңыз..."></textarea></div>
+    <div class="question"><h2>9. Кітапхана жұмысында нені жақсарту қажет?</h2><textarea name="improve" placeholder="Ұсынысыңызды жазыңыз..."></textarea></div>
+    <div class="question"><h2>10. Өз ұсынысыңыз бен тілегіңіз</h2><textarea name="suggestion" placeholder="Ойыңызды осында қалдырыңыз..."></textarea></div>
+    <button type="submit">Жауапты жіберу</button>
+    <p class="small">Ескерту: бұл үлгіде жауаптар осы құрылғының браузерінде ғана сақталады.</p>
+  </form>
+  <div id="thanks"><div style="font-size:32px">🌿</div><h2>Рақмет!</h2><p>Сауалнама жауабыңыз осы құрылғыда сақталды. Кітапханамызды жақсартуға қосқан үлесіңіз үшін алғыс айтамыз.</p></div>
+</section>
+</main>
+<footer>© Кітапхана сауалнамасы · Оқырман пікірі – маңызды</footer>
+<script>
+document.getElementById('survey').addEventListener('submit',function(e){
+ e.preventDefault();
+ const data={submittedAt:new Date().toISOString()};
+ for(const [key,value] of new FormData(this).entries()){
+   if(data[key]===undefined)data[key]=value;
+   else if(Array.isArray(data[key]))data[key].push(value);
+   else data[key]=[data[key],value];
+ }
+ const old=JSON.parse(localStorage.getItem('librarySurveyResponses')||'[]');
+ old.push(data); localStorage.setItem('librarySurveyResponses',JSON.stringify(old));
+ this.style.display='none';document.getElementById('thanks').style.display='block';
+});
+</script>
+</body>
+</html>
